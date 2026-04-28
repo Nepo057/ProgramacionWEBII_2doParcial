@@ -1,0 +1,67 @@
+<section class="checkout" aria-label="Checkout">
+  <header class="checkoutHeader">
+    <div>
+      <span class="eyebrow">Pago seguro</span>
+      <h1>Checkout</h1>
+      <p>Revisa tu pedido y completa el pago con PayPal Sandbox.</p>
+    </div>
+    <a class="btn ghost backLink" routerLink="/carrito">Volver al carrito</a>
+  </header>
+
+  @if (carrito().length === 0) {
+    <div class="empty">
+      <div class="emptyIcon" aria-hidden="true">🛒</div>
+      <h3>Tu carrito está vacío</h3>
+      <p>Agrega productos desde el catálogo para continuar con el pago.</p>
+      <a class="btn primary" routerLink="/">Ir al catálogo</a>
+    </div>
+  } @else {
+    <div class="checkoutGrid">
+      <section class="summaryCard">
+        <div class="cardHeader">
+          <div>
+            <h2>Resumen del pedido</h2>
+            <p>{{ carrito().length }} producto(s) en tu carrito</p>
+          </div>
+          <span class="chip">MXN</span>
+        </div>
+
+        <ul class="productList">
+          @for (producto of carrito(); track producto.id) {
+            <li class="productItem">
+              <div class="productInfo">
+                <span class="productName">{{ producto.name }}</span>
+                <span class="productMeta">{{ producto.category }}</span>
+              </div>
+              <span class="productPrice">{{ producto.price | currency:'MXN' }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="totalRow">
+          <span>Total</span>
+          <strong>{{ total() | currency:'MXN' }}</strong>
+        </div>
+      </section>
+
+      <section class="paymentCard">
+        <div class="cardHeader">
+          <div>
+            <h2>Método de pago</h2>
+            <p>El botón se conecta con la API de PayPal desde tu backend.</p>
+          </div>
+        </div>
+
+        <div class="paypalBox">
+          <div #paypalButtonContainer></div>
+        </div>
+
+        @if (mensaje()) {
+          <p class="statusMessage">{{ mensaje() }}</p>
+        }
+
+        <p class="fineprint">Usa una cuenta sandbox de PayPal para probar la compra.</p>
+      </section>
+    </div>
+  }
+</section>

@@ -1,0 +1,24 @@
+<header class="appHeader">
+  <div class="container appHeaderInner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div class="brandText">
+        <div class="brandTitle">Mi carrito</div>
+        <div class="brandSub">Catálogo + carrito en tiempo real</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="navLink" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Catálogo
+      </a>
+      <a class="navLink" routerLink="/carrito" routerLinkActive="active">
+        Carrito
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="container main">
+  <router-outlet></router-outlet>
+</main>
