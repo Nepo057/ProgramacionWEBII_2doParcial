@@ -1,7 +1,10 @@
 const db = require('../config/db');
 
+<<<<<<< HEAD
 const pool = db.promise();
 
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 const fallbackProducts = [
     {
         id: 1,
@@ -11,7 +14,10 @@ const fallbackProducts = [
         imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Engine_oil_filter.JPG',
         category: 'Motor',
         inStock: true,
+<<<<<<< HEAD
         stock: 12,
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
     },
     {
         id: 2,
@@ -21,7 +27,10 @@ const fallbackProducts = [
         imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brake_pad.jpg',
         category: 'Frenos',
         inStock: true,
+<<<<<<< HEAD
         stock: 8,
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
     },
     {
         id: 3,
@@ -31,12 +40,16 @@ const fallbackProducts = [
         imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sparkplug.jpg',
         category: 'Encendido',
         inStock: false,
+<<<<<<< HEAD
         stock: 0,
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
     },
 ];
 
 const defaultImageUrl = 'https://commons.wikimedia.org/wiki/Special:FilePath/Engine_oil_filter.JPG';
 
+<<<<<<< HEAD
 const mapRowToProduct = (row) => {
     const stock = Math.max(0, Math.floor(Number(row.stock) || 0));
     return {
@@ -50,6 +63,17 @@ const mapRowToProduct = (row) => {
         stock,
     };
 };
+=======
+const mapRowToProduct = (row) => ({
+    id: row.id,
+    name: row.nombre,
+    description: row.descripcion ?? '',
+    price: Number(row.precio),
+    imageUrl: row.imagen || defaultImageUrl,
+    category: [row.marca, row.modelo, row.tipo_pieza].filter(Boolean).join(' · '),
+    inStock: Number(row.stock) > 0,
+});
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 
 const getAll = (callback) => {
     const sql = 'SELECT * FROM productos';
@@ -65,6 +89,7 @@ const getAll = (callback) => {
     });
 };
 
+<<<<<<< HEAD
 /**
  * Agrupa líneas por id de producto (misma fila del carrito puede repetirse en teoría).
  * @param {any[]} items
@@ -195,4 +220,8 @@ module.exports = {
     validateStockAgainstDb,
     reserveStockForPurchase,
     restoreStockAfterFailedCapture,
+=======
+module.exports = {
+    getAll,
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 };

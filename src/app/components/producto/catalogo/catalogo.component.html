@@ -1,6 +1,7 @@
 <header class="pageHeader">
   <div class="pageTitle">
     <h1>Catálogo</h1>
+<<<<<<< HEAD
     <p>Encuentra refacciones y accesorios para tu auto.</p>
   </div>
 </header>
@@ -98,4 +99,63 @@
       }
     </section>
   }
+=======
+    <p>Busca productos y agrégalos al carrito en un clic.</p>
+  </div>
+
+  <div class="toolbar">
+    <label class="sr-only" for="q">Buscar</label>
+    <input
+      id="q"
+      class="input"
+      type="search"
+      placeholder="Buscar por nombre, categoría o descripción…"
+      [value]="query()"
+      (input)="onQueryChange(($any($event.target)).value)"
+      autocomplete="off"
+    />
+
+    <div class="chips">
+      <span class="chip">En stock: {{ inStockCount() }}</span>
+      <span class="chip">En carrito: {{ cartCount() }}</span>
+      <span class="chip">Total: {{ cartTotal() | currency:'MXN' }}</span>
+    </div>
+  </div>
+</header>
+
+<section class="layout">
+  <section class="catalog">
+    @if (loading()) {
+      <div class="state">
+        <div class="skeletonGrid" aria-hidden="true">
+          @for (i of [1,2,3,4,5,6]; track i) {
+            <div class="skeletonCard"></div>
+          }
+        </div>
+        <p class="hint">Cargando productos…</p>
+      </div>
+    } @else if (errorMessage()) {
+      <div class="state error" role="alert">
+        <h2>Ocurrió un problema</h2>
+        <p>{{ errorMessage() }}</p>
+      </div>
+    } @else if (filteredProducts().length === 0) {
+      <div class="state">
+        <h2>No hay resultados</h2>
+        <p>Prueba con otra búsqueda o limpia el filtro.</p>
+        <button class="btn ghost" type="button" (click)="onQueryChange('')">Limpiar búsqueda</button>
+      </div>
+    } @else {
+      <section class="grid" aria-label="Lista de productos">
+        @for (p of filteredProducts(); track p.id) {
+          <app-product-card [product]="p" (add)="agregar($event)"></app-product-card>
+        }
+      </section>
+    }
+  </section>
+
+  <aside class="sidebar" aria-label="Carrito">
+    <app-carrito></app-carrito>
+  </aside>
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 </section>

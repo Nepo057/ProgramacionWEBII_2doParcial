@@ -8,12 +8,22 @@
   position: sticky;
   top: 0;
   z-index: 20;
+<<<<<<< HEAD
   background: #6d28d9;
   border-bottom: 1px solid #5b21b6;
 }
 
 .appHeaderInner{
   min-height: 68px;
+=======
+  backdrop-filter: blur(10px);
+  background: rgba(15, 23, 42, .70);
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+
+.appHeaderInner{
+  height: 68px;
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,18 +34,30 @@
   display: flex;
   align-items: center;
   gap: 12px;
+<<<<<<< HEAD
   min-width: 190px;
+=======
+  min-width: 220px;
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 }
 .logo{
   width: 34px;
   height: 34px;
   border-radius: 12px;
+<<<<<<< HEAD
   background: #f5f3ff;
+=======
+  box-shadow: 0 12px 30px rgba(124,58,237,.25);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 55%),
+    linear-gradient(135deg, rgba(124,58,237,1), rgba(34,197,94,.90));
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 }
 .brandTitle{
   font-weight: 800;
   letter-spacing: -.02em;
   line-height: 1.05;
+<<<<<<< HEAD
   color: #fff;
 }
 .brandSub{
@@ -121,10 +143,30 @@
   border: 1px solid rgba(255,255,255,.22);
   background: transparent;
   color: rgba(255,255,255,.88);
+=======
+}
+.brandSub{
+  font-size: 12.5px;
+  color: rgba(255,255,255,.62);
+  margin-top: 2px;
+}
+
+.nav{
+  display: flex;
+  gap: 8px;
+}
+.navLink{
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+  color: rgba(255,255,255,.80);
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   font-weight: 700;
   font-size: 13.5px;
   transition: background .18s ease, border-color .18s ease, transform .08s ease;
 }
+<<<<<<< HEAD
 .navLink:hover,
 .cartLink:hover{
   background: rgba(255,255,255,.12);
@@ -260,12 +302,24 @@
 
 @media (max-width: 560px){
   .userName{ display: none; }
+=======
+.navLink:hover{
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.16);
+  transform: translateY(-1px);
+}
+.navLink.active{
+  border-color: rgba(167,139,250,.55);
+  background: rgba(124,58,237,.22);
+  color: rgba(255,255,255,.92);
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 }
 
 .main{
   padding: 22px 0 56px;
 }
 
+<<<<<<< HEAD
 .authMain{
   padding: 0;
   margin: 0;
@@ -274,10 +328,13 @@
   min-height: 100vh;
 }
 
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 @media (max-width: 560px){
   .brandSub{ display: none; }
   .brand{ min-width: 0; }
 }
+<<<<<<< HEAD
 
 @media (max-width: 760px){
   .appHeaderInner{
@@ -291,3 +348,5 @@
     max-width: none;
   }
 }
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06

@@ -20,6 +20,7 @@
 
     <p class="meta">{{ product.category }}</p>
     <p class="desc">{{ product.description }}</p>
+<<<<<<< HEAD
     @if (product.inStock) {
       <p class="stockLine">{{ product.stock }} disponible(s) en almacén</p>
     }
@@ -32,5 +33,11 @@
         Agregar al carrito
       </button>
     </div>
+=======
+
+    <button class="btn primary" [disabled]="!product.inStock" (click)="onAdd()">
+      Agregar al carrito
+    </button>
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   </div>
 </article>

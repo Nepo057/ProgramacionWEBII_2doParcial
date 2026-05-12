@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 const { Agent } = require('undici');
 const { paypalConfig, isPaypalConfigured } = require('../config/paypal.config');
 
@@ -20,6 +21,10 @@ async function paypalFetch(url, options = {}) {
     }
 }
 
+=======
+const { paypalConfig, isPaypalConfigured } = require('../config/paypal.config');
+
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 function getBasicAuth() {
     return Buffer
         .from(`${paypalConfig.clientId}:${paypalConfig.clientSecret}`)
@@ -31,7 +36,11 @@ async function getAccessToken() {
         throw new Error('Faltan PAYPAL_CLIENT_ID o PAYPAL_CLIENT_SECRET en el archivo .env');
     }
 
+<<<<<<< HEAD
     const response = await paypalFetch(`${paypalConfig.baseUrl}/v1/oauth2/token`, {
+=======
+    const response = await fetch(`${paypalConfig.baseUrl}/v1/oauth2/token`, {
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
         method: 'POST',
         headers: {
             Authorization: `Basic ${getBasicAuth()}`,
@@ -93,7 +102,11 @@ async function createPaypalOrder(orderData) {
         ],
     };
 
+<<<<<<< HEAD
     const response = await paypalFetch(`${paypalConfig.baseUrl}/v2/checkout/orders`, {
+=======
+    const response = await fetch(`${paypalConfig.baseUrl}/v2/checkout/orders`, {
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -114,7 +127,11 @@ async function createPaypalOrder(orderData) {
 async function capturePaypalOrder(orderId) {
     const accessToken = await getAccessToken();
 
+<<<<<<< HEAD
     const response = await paypalFetch(
+=======
+    const response = await fetch(
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
         `${paypalConfig.baseUrl}/v2/checkout/orders/${orderId}/capture`,
         {
             method: 'POST',

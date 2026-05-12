@@ -1,18 +1,24 @@
 import { AfterViewInit, Component, ElementRef, ViewChild, computed, inject, signal } from '@angular/core';
 import { CarritoService } from '../../services/carrito.service';
 import { PaypalService } from '../../services/paypal.service';
+<<<<<<< HEAD
 import { AddressesService, SavedAddress } from '../../services/addresses.service';
 import { AuthService } from '../../services/auth.service';
 import { EmailService } from '../../services/email.service';
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
 declare const paypal: any;
 
+<<<<<<< HEAD
 type CheckoutStep = 'delivery' | 'address' | 'payment' | 'review';
 type AddressMode = 'select' | 'form';
 
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 @Component({
   selector: 'app-checkout',
   standalone: true,
@@ -22,6 +28,7 @@ type AddressMode = 'select' | 'form';
 })
 export class CheckoutComponent implements AfterViewInit {
   @ViewChild('paypalButtonContainer')
+<<<<<<< HEAD
   paypalButtonContainer?: ElementRef<HTMLDivElement>;
 
   private carritoService = inject(CarritoService);
@@ -275,6 +282,20 @@ export class CheckoutComponent implements AfterViewInit {
     this.zipCode.set('');
     this.interior.set('');
     this.saveAddress.set(true);
+=======
+  paypalButtonContainer!: ElementRef<HTMLDivElement>;
+
+  private carritoService = inject(CarritoService);
+  private paypalService = inject(PaypalService);
+
+  carrito = this.carritoService.productos;
+  total = computed(() => this.carritoService.total());
+
+  mensaje = signal('');
+
+  async ngAfterViewInit(): Promise<void> {
+    await this.renderPaypalButton();
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   }
 
   private async renderPaypalButton(): Promise<void> {
@@ -311,16 +332,21 @@ export class CheckoutComponent implements AfterViewInit {
           return response.id;
         } catch (error) {
           console.error('Error al crear la orden:', error);
+<<<<<<< HEAD
           const msg =
             (error as { error?: { error?: string } })?.error?.error ??
             'No se pudo crear la orden. Comprueba el inventario e intenta otra vez.';
           this.mensaje.set(msg);
+=======
+          this.mensaje.set('No se pudo crear la orden.');
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
           throw error;
         }
       },
 
       onApprove: async (data: any) => {
         try {
+<<<<<<< HEAD
           const items = this.carrito().map(p => ({
             id: p.id,
             quantity: p.quantity || 1
@@ -348,6 +374,19 @@ export class CheckoutComponent implements AfterViewInit {
             (error as { error?: { error?: string } })?.error?.error ??
             'Ocurrió un error al capturar el pago.';
           this.mensaje.set(msg);
+=======
+          const capture = await firstValueFrom(
+            this.paypalService.capturarOrden(data.orderID)
+          );
+
+          console.log('Pago capturado:', capture);
+          this.mensaje.set('Pago realizado correctamente.');
+          this.carritoService.vaciar();
+          this.paypalButtonContainer.nativeElement.innerHTML = '';
+        } catch (error) {
+          console.error('Error al capturar el pago:', error);
+          this.mensaje.set('Ocurrió un error al capturar el pago.');
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
         }
       },
 
@@ -362,6 +401,7 @@ export class CheckoutComponent implements AfterViewInit {
     }).render(this.paypalButtonContainer.nativeElement);
   }
 
+<<<<<<< HEAD
   private completePurchase(paymentMethod: string) {
     return this.carritoService.registrarCompra({
       buyerName: this.effectiveBuyerName().trim() || 'Cliente invitado',
@@ -388,6 +428,8 @@ export class CheckoutComponent implements AfterViewInit {
     ).catch(err => console.error('Recibo por correo (silencioso):', err));
   }
 
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   private async loadPaypalSdk(): Promise<void> {
     if (typeof paypal !== 'undefined') {
       return;

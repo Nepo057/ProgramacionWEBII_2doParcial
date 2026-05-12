@@ -12,6 +12,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+<<<<<<< HEAD
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
@@ -19,5 +20,11 @@
     "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.22.0",
     "nodemailer": "^8.0.7"
+=======
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mysql2": "^3.22.0"
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   }
 }

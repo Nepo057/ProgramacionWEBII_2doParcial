@@ -1,6 +1,9 @@
 const { paypalConfig, isPaypalConfigured } = require('../config/paypal.config');
 const { createPaypalOrder, capturePaypalOrder } = require('../service/paypal.service');
+<<<<<<< HEAD
 const productoModel = require('../models/producto.model');
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 
 const getConfig = (req, res) => {
     if (!isPaypalConfigured()) {
@@ -25,6 +28,7 @@ const createOrder = async (req, res) => {
             });
         }
 
+<<<<<<< HEAD
         const lines = productoModel.aggregateOrderLines(items);
         if (lines.length === 0) {
             return res.status(400).json({
@@ -39,6 +43,8 @@ const createOrder = async (req, res) => {
             });
         }
 
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
         if (!total || Number(total) <= 0) {
             return res.status(400).json({
                 error: 'El total es inválido',
@@ -63,7 +69,11 @@ const createOrder = async (req, res) => {
 
 const captureOrder = async (req, res) => {
     try {
+<<<<<<< HEAD
         const { orderId, items } = req.body;
+=======
+        const { orderId } = req.body;
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 
         if (!orderId) {
             return res.status(400).json({
@@ -71,6 +81,7 @@ const captureOrder = async (req, res) => {
             });
         }
 
+<<<<<<< HEAD
         const lines = productoModel.aggregateOrderLines(items ?? []);
         if (lines.length === 0) {
             return res.status(400).json({
@@ -100,11 +111,20 @@ const captureOrder = async (req, res) => {
             await productoModel.restoreStockAfterFailedCapture(lines);
             throw captureErr;
         }
+=======
+        const captureData = await capturePaypalOrder(orderId);
+
+        res.status(200).json(captureData);
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
     } catch (error) {
         console.error('Error en captureOrder:', error.message);
 
         res.status(500).json({
+<<<<<<< HEAD
             error: 'No se pudo capturar el pago',
+=======
+            error: 'No se pudo capturar la orden',
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
             detalle: error.message,
         });
     }

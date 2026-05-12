@@ -18,11 +18,14 @@ export interface PaypalConfigResponse {
   currency: string;
 }
 
+<<<<<<< HEAD
 export interface StockLine {
   id: number;
   quantity: number;
 }
 
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 @Injectable({ providedIn: 'root' })
 export class PaypalService {
   private apiUrl = 'http://localhost:3000/api/paypal';
@@ -37,7 +40,12 @@ export class PaypalService {
     return this.http.post<PaypalOrderResponse>(`${this.apiUrl}/crear-orden`, payload);
   }
 
+<<<<<<< HEAD
   capturarOrden(orderId: string, items: StockLine[]): Observable<unknown> {
     return this.http.post<unknown>(`${this.apiUrl}/capturar-orden`, { orderId, items });
+=======
+  capturarOrden(orderId: string): Observable<unknown> {
+    return this.http.post<unknown>(`${this.apiUrl}/capturar-orden`, { orderId });
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   }
 }

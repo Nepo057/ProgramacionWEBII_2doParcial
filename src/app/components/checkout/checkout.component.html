@@ -1,13 +1,20 @@
 <section class="checkout" aria-label="Checkout">
   <header class="checkoutHeader">
     <div>
+<<<<<<< HEAD
       <span class="eyebrow">Compra protegida</span>
       <h1>Finaliza tu compra</h1>
       <p>Completa un paso a la vez. Los precios ya incluyen IVA.</p>
+=======
+      <span class="eyebrow">Pago seguro</span>
+      <h1>Checkout</h1>
+      <p>Revisa tu pedido y completa el pago con PayPal Sandbox.</p>
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
     </div>
     <a class="btn ghost backLink" routerLink="/carrito">Volver al carrito</a>
   </header>
 
+<<<<<<< HEAD
   @if (purchaseComplete()) {
     <section class="successCard" aria-label="Compra confirmada">
       <span class="successIcon" aria-hidden="true">✓</span>
@@ -27,6 +34,9 @@
       </div>
     </section>
   } @else if (carrito().length === 0) {
+=======
+  @if (carrito().length === 0) {
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
     <div class="empty">
       <div class="emptyIcon" aria-hidden="true">🛒</div>
       <h3>Tu carrito está vacío</h3>
@@ -34,6 +44,7 @@
       <a class="btn primary" routerLink="/">Ir al catálogo</a>
     </div>
   } @else {
+<<<<<<< HEAD
     <div class="checkoutSteps" aria-label="Pasos de compra">
       <span class="step" [class.active]="activeStep() === 'delivery'" [class.done]="activeStep() !== 'delivery'">1 Entrega</span>
       @if (deliveryMethod() === 'home') {
@@ -365,6 +376,14 @@
           <div>
             <h2>Resumen</h2>
             <p>{{ carrito().length }} producto(s)</p>
+=======
+    <div class="checkoutGrid">
+      <section class="summaryCard">
+        <div class="cardHeader">
+          <div>
+            <h2>Resumen del pedido</h2>
+            <p>{{ carrito().length }} producto(s) en tu carrito</p>
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
           </div>
           <span class="chip">MXN</span>
         </div>
@@ -372,6 +391,7 @@
         <ul class="productList">
           @for (producto of carrito(); track producto.id) {
             <li class="productItem">
+<<<<<<< HEAD
               <img
                 class="productThumb"
                 [src]="producto.imageUrl"
@@ -383,10 +403,18 @@
                 <span class="productMeta">{{ producto.category }} · Cantidad: {{ producto.quantity || 1 }} · IVA incluido</span>
               </div>
               <span class="productPrice">{{ producto.price * (producto.quantity || 1) | currency:'MXN' }}</span>
+=======
+              <div class="productInfo">
+                <span class="productName">{{ producto.name }}</span>
+                <span class="productMeta">{{ producto.category }}</span>
+              </div>
+              <span class="productPrice">{{ producto.price | currency:'MXN' }}</span>
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
             </li>
           }
         </ul>
 
+<<<<<<< HEAD
         <div class="summaryRows">
           <div>
             <span>Subtotal sin IVA</span>
@@ -402,11 +430,36 @@
           </div>
         </div>
 
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
         <div class="totalRow">
           <span>Total</span>
           <strong>{{ total() | currency:'MXN' }}</strong>
         </div>
+<<<<<<< HEAD
       </aside>
+=======
+      </section>
+
+      <section class="paymentCard">
+        <div class="cardHeader">
+          <div>
+            <h2>Método de pago</h2>
+            <p>El botón se conecta con la API de PayPal desde tu backend.</p>
+          </div>
+        </div>
+
+        <div class="paypalBox">
+          <div #paypalButtonContainer></div>
+        </div>
+
+        @if (mensaje()) {
+          <p class="statusMessage">{{ mensaje() }}</p>
+        }
+
+        <p class="fineprint">Usa una cuenta sandbox de PayPal para probar la compra.</p>
+      </section>
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
     </div>
   }
 </section>

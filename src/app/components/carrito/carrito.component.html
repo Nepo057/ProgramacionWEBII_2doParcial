@@ -21,6 +21,7 @@
       </div>
 
       <ul class="list" aria-label="Productos en el carrito">
+<<<<<<< HEAD
         @for (producto of carrito(); track $index; let i = $index) {
           <li class="item">
             <img class="thumb" [src]="producto.imageUrl" [alt]="producto.name" loading="lazy" />
@@ -55,6 +56,21 @@
                 class="btn danger iconBtn"
                 type="button"
                 (click)="quitarEnIndice(i)"
+=======
+        @for (producto of carrito(); track producto.id) {
+          <li class="item">
+            <div class="left">
+              <span class="name">{{ producto.name }}</span>
+              <span class="meta">{{ producto.category }}</span>
+            </div>
+
+            <div class="rightGroup">
+              <span class="price">{{ producto.price | currency:'MXN' }}</span>
+              <button
+                class="btn danger iconBtn"
+                type="button"
+                (click)="quitar(producto.id)"
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
                 [attr.aria-label]="'Quitar ' + producto.name"
                 title="Quitar"
               >
@@ -72,6 +88,7 @@
         </div>
 
         <div class="actions">
+<<<<<<< HEAD
           <a
             class="btn primary buyNow"
             routerLink="/checkout"
@@ -86,6 +103,15 @@
         <p class="fineprint">
           Hasta 100 artículos en total por compra; cada producto no puede superar el stock en almacén.
         </p>
+=======
+          <button class="btn ghost" type="button" (click)="vaciar()">Vaciar</button>
+          <a class="btn primary" routerLink="/checkout" [class.disabled]="!canCheckout()">
+            Pagar con PayPal
+          </a>
+        </div>
+
+        <p class="fineprint">Tip: el pago con PayPal se realiza en el checkout.</p>
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
       </div>
     </div>
   }

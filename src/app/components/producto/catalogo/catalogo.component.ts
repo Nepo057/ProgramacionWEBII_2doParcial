@@ -1,21 +1,35 @@
+<<<<<<< HEAD
 import { Component, computed, inject, signal } from '@angular/core';
+=======
+import { Component, computed, signal } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 import { Product } from '../../../models/producto.model';
 import { ProductsService } from '../../../services/producto.service';
 import { CarritoService } from '../../../services/carrito.service';
 import { ProductCardComponent } from '../producto/producto.component';
+<<<<<<< HEAD
 import { Router } from '@angular/router';
 import { CatalogSearchService } from '../../../services/catalog-search.service';
 import { AuthService } from '../../../services/auth.service';
 import { carBrandModels, carBrands as availableCarBrands } from '../../../data/car-models';
+=======
+import { CarritoComponent } from '../../carrito/carrito.component';
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 
 @Component({
   selector: 'app-catalogo',
   standalone: true,
+<<<<<<< HEAD
   imports: [ProductCardComponent],
+=======
+  imports: [ProductCardComponent, CarritoComponent, CurrencyPipe],
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   templateUrl: './catalogo.component.html',
   styleUrls: ['./catalogo.component.css'],
 })
 export class CatalogoComponent {
+<<<<<<< HEAD
   private catalogSearchService = inject(CatalogSearchService);
   private authService = inject(AuthService);
   brands = ['Bosch', 'Brembo', 'KYB', 'NGK', 'ACDelco', 'Denso', 'Mann-Filter', 'Monroe', 'Gates', 'Philips'];
@@ -54,18 +68,43 @@ export class CatalogoComponent {
       const matchesMax = max === null || p.price <= max;
 
       return matchesSearch && matchesBrand && matchesCarBrand && matchesComponent && matchesMin && matchesMax;
+=======
+  products = signal<Product[]>([]);
+  inStockCount = computed(() => this.products().filter(p => p.inStock).length);
+  query = signal('');
+  loading = signal(true);
+  errorMessage = signal<string | null>(null);
+
+  cartCount = computed(() => this.carritoService.productos().length);
+  cartTotal = computed(() => this.carritoService.total());
+
+  filteredProducts = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    const list = this.products();
+    if (!q) return list;
+    return list.filter(p => {
+      const haystack = `${p.name} ${p.category} ${p.description}`.toLowerCase();
+      return haystack.includes(q);
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
     });
   });
 
   constructor(
     private productsService: ProductsService,
+<<<<<<< HEAD
     private carritoService: CarritoService,
     private router: Router
+=======
+    private carritoService: CarritoService
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   ) {
     this.productsService.getAll().subscribe({
       next: (data) => {
         this.products.set(data);
+<<<<<<< HEAD
         this.carritoService.syncProductMetadata(data);
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
         this.loading.set(false);
         this.errorMessage.set(null);
       },
@@ -73,13 +112,18 @@ export class CatalogoComponent {
         console.error('Error cargando productos desde la API:', err);
         this.loading.set(false);
         this.errorMessage.set(
+<<<<<<< HEAD
           'No pudimos mostrar los productos por ahora. Intenta de nuevo en unos minutos.'
+=======
+          'No se pudieron cargar los productos. Comprueba que el backend esté en marcha (puerto 3000) y que MySQL acepte la conexión.'
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
         );
       },
     });
   }
 
   agregar(producto: Product) {
+<<<<<<< HEAD
     if (!this.authService.isAuthenticated()) {
       this.router.navigate(['/login'], { queryParams: { redirect: '/' } });
       return;
@@ -129,6 +173,13 @@ export class CatalogoComponent {
     this.minPrice.set(null);
     this.maxPrice.set(null);
     this.onQueryChange('');
+=======
+    this.carritoService.agregar(producto);
+  }
+
+  onQueryChange(value: string) {
+    this.query.set(value);
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   }
 }
 

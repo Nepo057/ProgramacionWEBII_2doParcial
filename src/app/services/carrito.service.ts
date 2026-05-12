@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Injectable, effect, inject, signal } from '@angular/core';
 import { Product } from '../models/producto.model';
 import { AuthService } from './auth.service';
@@ -158,10 +159,26 @@ export class CarritoService {
   prepararCheckoutDesdeCarrito() {
     this.checkoutItemsSignal.set(this.productosSignal().map(item => ({ ...item })));
     this.checkoutSourceSignal.set('cart');
+=======
+import { Injectable, signal } from '@angular/core';
+import { Product } from '../models/producto.model';
+
+@Injectable({ providedIn: 'root' })
+export class CarritoService {
+  // Lista reactiva del carrito
+  private productosSignal = signal<Product[]>([]);
+
+  // Exponer como readonly
+  productos = this.productosSignal.asReadonly();
+
+  agregar(producto: Product) {
+    this.productosSignal.update(lista => [...lista, producto]);
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   }
 
   quitar(id: number) {
     this.productosSignal.update(lista => lista.filter(p => p.id !== id));
+<<<<<<< HEAD
     this.persistCart(this.productosSignal());
   }
 
@@ -211,10 +228,13 @@ export class CarritoService {
   decrementar(id: number) {
     const item = this.productosSignal().find(producto => producto.id === id);
     this.actualizarCantidad(id, Math.max(1, (item?.quantity || 1) - 1));
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
   }
 
   vaciar() {
     this.productosSignal.set([]);
+<<<<<<< HEAD
     this.persistCart([]);
   }
 
@@ -275,15 +295,42 @@ export class CarritoService {
       `  <total moneda="MXN">${total.toFixed(2)}</total>`,
       `  <items cantidad="${order.items.reduce((acc, p) => acc + (p.quantity || 1), 0)}">`,
       ...order.items.map((p) =>
+=======
+  }
+
+  total(): number {
+    return this.productosSignal().reduce((acc, p) => acc + p.price, 0);
+  }
+
+  descargarReciboXml(): void {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+    const items = this.productosSignal();
+    const total = this.total();
+    const now = new Date();
+    const iso = now.toISOString();
+
+    const xml = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<recibo>',
+      `  <fecha>${this.escapeXml(iso)}</fecha>`,
+      `  <total moneda="MXN">${total}</total>`,
+      `  <items cantidad="${items.length}">`,
+      ...items.map((p) =>
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
         [
           '    <item>',
           `      <id>${p.id}</id>`,
           `      <nombre>${this.escapeXml(p.name)}</nombre>`,
           `      <categoria>${this.escapeXml(p.category)}</categoria>`,
+<<<<<<< HEAD
           `      <descripcion>${this.escapeXml(p.description)}</descripcion>`,
           `      <cantidad>${p.quantity || 1}</cantidad>`,
           `      <precioUnitario moneda="MXN">${p.price.toFixed(2)}</precioUnitario>`,
           `      <importe moneda="MXN">${(p.price * (p.quantity || 1)).toFixed(2)}</importe>`,
+=======
+          `      <precio moneda="MXN">${p.price}</precio>`,
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
           '    </item>',
         ].join('\n')
       ),
@@ -291,6 +338,7 @@ export class CarritoService {
       '</recibo>',
       '',
     ].join('\n');
+<<<<<<< HEAD
   }
 
   descargarReciboXml(receipt?: OrderReceipt): void {
@@ -301,12 +349,19 @@ export class CarritoService {
 
     const order = receipt ?? this.lastOrderSignal();
     if (!order) return;
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 
     const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
 
+<<<<<<< HEAD
     const stamp = order.createdAt.replaceAll(':', '-');
     const filename = `recibo-${order.id}-${stamp}.xml`;
+=======
+    const stamp = iso.replaceAll(':', '-');
+    const filename = `recibo-${stamp}.xml`;
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 
     const a = document.createElement('a');
     a.href = url;
@@ -327,6 +382,7 @@ export class CarritoService {
       .replaceAll('"', '&quot;')
       .replaceAll("'", '&apos;');
   }
+<<<<<<< HEAD
 
   private buildReceipt(details: CheckoutDetails): OrderReceipt {
     const now = new Date();
@@ -422,4 +478,6 @@ export class CarritoService {
 
     return `ORD-${stamp}-${Math.floor(100 + Math.random() * 900)}`;
   }
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 }

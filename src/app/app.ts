@@ -1,9 +1,16 @@
+<<<<<<< HEAD
 import { Component, computed, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { CarritoService } from './services/carrito.service';
 import { CatalogSearchService } from './services/catalog-search.service';
 import { AuthService } from './services/auth.service';
+=======
+import { Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+
+
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 
 @Component({
   selector: 'app-root',
@@ -15,6 +22,7 @@ import { AuthService } from './services/auth.service';
 
 export class App{
   protected readonly title = signal("mi-proyecto");
+<<<<<<< HEAD
   private readonly carritoService = inject(CarritoService);
   private readonly catalogSearchService = inject(CatalogSearchService);
   private readonly router = inject(Router);
@@ -82,6 +90,8 @@ export class App{
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe(updateShell);
   }
+=======
+>>>>>>> 8a47283b75d7b7a459a980f7130aed3f425b7e06
 }
 
 
