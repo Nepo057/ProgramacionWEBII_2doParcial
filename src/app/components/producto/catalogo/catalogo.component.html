@@ -1,0 +1,101 @@
+<header class="pageHeader">
+  <div class="pageTitle">
+    <h1>Catálogo</h1>
+    <p>Encuentra refacciones y accesorios para tu auto.</p>
+  </div>
+</header>
+
+<section class="catalog">
+  @if (loading()) {
+    <div class="state">
+      <div class="skeletonGrid" aria-hidden="true">
+        @for (i of [1,2,3,4,5,6]; track i) {
+          <div class="skeletonCard"></div>
+        }
+      </div>
+      <p class="hint">Cargando productos…</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="state error" role="alert">
+      <h2>Ocurrió un problema</h2>
+      <p>{{ errorMessage() }}</p>
+    </div>
+  } @else {
+    <section class="catalogLayout">
+      <aside class="filters" aria-label="Filtros">
+        <h2>Filtros</h2>
+
+        <label>
+          <span>Marca del producto</span>
+          <select class="input" [value]="selectedBrand()" (change)="setBrand(($any($event.target)).value)">
+            <option value="">Todas</option>
+            @for (brand of brands; track brand) {
+              <option [value]="brand">{{ brand }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          <span>Marca del auto</span>
+          <select class="input" [value]="selectedCarBrand()" (change)="setCarBrand(($any($event.target)).value)">
+            <option value="">Todas</option>
+            @for (carBrand of carBrands; track carBrand) {
+              <option [value]="carBrand">{{ carBrand }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          <span>Componente</span>
+          <select class="input" [value]="selectedComponent()" (change)="setComponent(($any($event.target)).value)">
+            <option value="">Todos</option>
+            @for (component of components; track component) {
+              <option [value]="component">{{ component }}</option>
+            }
+          </select>
+        </label>
+
+        <div class="priceField">
+          <span>Precio</span>
+          <div class="priceInputs">
+            <input
+              class="input"
+              type="number"
+              min="0"
+              placeholder="Mínimo"
+              [value]="minPrice() ?? ''"
+              (input)="setMinPrice(($any($event.target)).value)"
+            />
+            <input
+              class="input"
+              type="number"
+              min="0"
+              placeholder="Máximo"
+              [value]="maxPrice() ?? ''"
+              (input)="setMaxPrice(($any($event.target)).value)"
+            />
+          </div>
+        </div>
+
+        <button class="btn ghost" type="button" (click)="clearFilters()">Limpiar filtros</button>
+      </aside>
+
+      @if (filteredProducts().length === 0) {
+        <div class="state">
+          <h2>No hay resultados</h2>
+          <p>Prueba con otra búsqueda o cambia los filtros.</p>
+        </div>
+      } @else {
+        <section class="grid" aria-label="Lista de productos">
+          @for (p of filteredProducts(); track p.id) {
+            <app-product-card
+              [product]="p"
+              (add)="agregar($event)"
+              (buyNow)="comprarAhora($event)"
+            ></app-product-card>
+          }
+        </section>
+      }
+    </section>
+  }
+</section>

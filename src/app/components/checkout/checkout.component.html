@@ -1,0 +1,412 @@
+<section class="checkout" aria-label="Checkout">
+  <header class="checkoutHeader">
+    <div>
+      <span class="eyebrow">Compra protegida</span>
+      <h1>Finaliza tu compra</h1>
+      <p>Completa un paso a la vez. Los precios ya incluyen IVA.</p>
+    </div>
+    <a class="btn ghost backLink" routerLink="/carrito">Volver al carrito</a>
+  </header>
+
+  @if (purchaseComplete()) {
+    <section class="successCard" aria-label="Compra confirmada">
+      <span class="successIcon" aria-hidden="true">✓</span>
+      <div class="successInfo">
+        <h2>Compra confirmada</h2>
+        <p>
+          Folio {{ lastOrder()?.id }}. Prepararemos tu pedido para
+          {{ lastOrder()?.deliveryMethod }}.
+        </p>
+        <p class="receiptQuestion">¿Deseas descargar el recibo de esta compra?</p>
+      </div>
+      <div class="successActions">
+        <button class="btn primary" type="button" (click)="descargarRecibo()">
+          📄 Descargar recibo
+        </button>
+        <a class="btn ghost" routerLink="/">No, seguir comprando</a>
+      </div>
+    </section>
+  } @else if (carrito().length === 0) {
+    <div class="empty">
+      <div class="emptyIcon" aria-hidden="true">🛒</div>
+      <h3>Tu carrito está vacío</h3>
+      <p>Agrega productos desde el catálogo para continuar con el pago.</p>
+      <a class="btn primary" routerLink="/">Ir al catálogo</a>
+    </div>
+  } @else {
+    <div class="checkoutSteps" aria-label="Pasos de compra">
+      <span class="step" [class.active]="activeStep() === 'delivery'" [class.done]="activeStep() !== 'delivery'">1 Entrega</span>
+      @if (deliveryMethod() === 'home') {
+        <span class="step" [class.active]="activeStep() === 'address'" [class.done]="activeStep() === 'payment' || activeStep() === 'review'">2 Dirección</span>
+      }
+      <span class="step" [class.active]="activeStep() === 'payment'" [class.done]="activeStep() === 'review'">{{ deliveryMethod() === 'home' ? '3' : '2' }} Pago</span>
+      <span class="step" [class.active]="activeStep() === 'review'">{{ deliveryMethod() === 'home' ? '4' : '3' }} Confirmar</span>
+    </div>
+
+    <div class="checkoutGrid">
+      <div class="flowColumn">
+        @if (activeStep() !== 'delivery') {
+          <section class="compactCard">
+            <span class="moduleIcon" aria-hidden="true">🚚</span>
+            <div>
+              <h3>{{ deliveryMethod() === 'home' ? 'Envío a domicilio' : 'Retiro en sucursal' }}</h3>
+              <p>{{ deliveryMethod() === 'home' ? 'Llega a tu dirección sin costo.' : pickupBranch() }}</p>
+            </div>
+            <button class="linkButton" type="button" (click)="goToStep('delivery')">Modificar</button>
+          </section>
+        }
+
+        @if (activeStep() === 'delivery') {
+          <section class="checkoutCard">
+            <div class="cardHeader">
+              <span class="moduleIcon" aria-hidden="true">🚚</span>
+              <div>
+                <h2>¿Cómo quieres recibir tu compra?</h2>
+                <p>Elige una opción para continuar.</p>
+              </div>
+            </div>
+
+            <div class="deliveryOptions" role="radiogroup" aria-label="Forma de entrega">
+              <label class="optionCard">
+                <input
+                  type="radio"
+                  name="deliveryMode"
+                  value="home"
+                  [checked]="deliveryMethod() === 'home'"
+                  (change)="setDelivery('home')"
+                />
+                <span>
+                  <strong>📦 Enviar a domicilio</strong>
+                  <small>Gratis · llega en 2 a 4 días.</small>
+                </span>
+              </label>
+
+              <label class="optionCard">
+                <input
+                  type="radio"
+                  name="deliveryMode"
+                  value="pickup"
+                  [checked]="deliveryMethod() === 'pickup'"
+                  (change)="setDelivery('pickup')"
+                />
+                <span>
+                  <strong>🏬 Retirar en sucursal</strong>
+                  <small>{{ pickupBranch() }} · disponible hoy · gratis.</small>
+                </span>
+              </label>
+
+              <button class="btn primary stepButton" type="button" (click)="continueFromDelivery()">
+                Continuar
+              </button>
+            </div>
+          </section>
+        }
+
+        @if (activeStep() !== 'address' && activeStep() !== 'delivery' && deliveryMethod() === 'home') {
+          <section class="compactCard">
+            <span class="moduleIcon" aria-hidden="true">📍</span>
+            <div>
+              <h3>{{ effectiveBuyerName() }}</h3>
+              <p>{{ effectiveAddressLine() }}</p>
+            </div>
+            <button class="linkButton" type="button" (click)="goToStep('address')">Modificar</button>
+          </section>
+        }
+
+        @if (activeStep() === 'address' && deliveryMethod() === 'home') {
+          <section class="checkoutCard">
+            <div class="cardHeader">
+              <span class="moduleIcon" aria-hidden="true">📍</span>
+              <div>
+                <h2>Dirección de entrega</h2>
+                <p>
+                  @if (addressMode() === 'select') {
+                    Elige una de tus direcciones guardadas o agrega una nueva.
+                  } @else {
+                    Ingresa los datos de tu dirección.
+                  }
+                </p>
+              </div>
+            </div>
+
+            @if (addressMode() === 'select' && savedAddresses().length > 0) {
+              <div class="savedAddressList" role="radiogroup" aria-label="Direcciones guardadas">
+                @for (addr of savedAddresses(); track addr.id) {
+                  <label class="optionCard addressOption">
+                    <input
+                      type="radio"
+                      name="savedAddress"
+                      [value]="addr.id"
+                      [checked]="selectedAddressId() === addr.id"
+                      (change)="selectSavedAddress(addr.id)"
+                    />
+                    <span>
+                      <strong>{{ addr.buyerName }}</strong>
+                      <small>{{ addr.street }}{{ addr.interior ? ', Int. ' + addr.interior : '' }}, {{ addr.neighborhood }}, {{ addr.city }}, {{ addr.state }} · CP {{ addr.zipCode }}</small>
+                      <small>📞 {{ addr.phone }}</small>
+                    </span>
+                    <button class="linkButton dangerLink" type="button" (click)="removeAddress(addr.id); $event.preventDefault()">Eliminar</button>
+                  </label>
+                }
+
+                <button class="btn ghost addAddressBtn" type="button" (click)="showAddressForm()">
+                  + Agregar nueva dirección
+                </button>
+
+                <button class="btn primary stepButton" type="button" (click)="continueFromAddress()">
+                  Continuar
+                </button>
+              </div>
+            } @else {
+              <div class="formGrid">
+                <label class="field span2">
+                  <span>Calle y número</span>
+                  <input
+                    class="input"
+                    type="text"
+                    placeholder="Ej: Av. de los Leones 4563"
+                    [value]="street()"
+                    (input)="setStreet(($any($event.target)).value)"
+                    autocomplete="street-address"
+                  />
+                </label>
+
+                <label class="checkField span2">
+                  <input
+                    type="checkbox"
+                    [checked]="noNumber()"
+                    (change)="setNoNumber(($any($event.target)).checked)"
+                  />
+                  <span>Mi calle no tiene número</span>
+                </label>
+
+                <label class="field">
+                  <span>Estado</span>
+                  <select class="input" [value]="state()" (change)="setState(($any($event.target)).value)">
+                    <option value="">Selecciona una opción</option>
+                    <option value="Jalisco">Jalisco</option>
+                    <option value="Ciudad de México">Ciudad de México</option>
+                    <option value="Nuevo León">Nuevo León</option>
+                    <option value="Estado de México">Estado de México</option>
+                    <option value="Puebla">Puebla</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Municipio o alcaldía</span>
+                  <input class="input" type="text" [value]="city()" (input)="setCity(($any($event.target)).value)" />
+                </label>
+
+                <label class="field">
+                  <span>Localidad</span>
+                  <input class="input" type="text" [value]="locality()" (input)="setLocality(($any($event.target)).value)" />
+                </label>
+
+                <label class="field">
+                  <span>Colonia o barrio</span>
+                  <input class="input" type="text" [value]="neighborhood()" (input)="setNeighborhood(($any($event.target)).value)" />
+                </label>
+
+                <label class="field">
+                  <span>Código Postal</span>
+                  <input
+                    class="input"
+                    type="text"
+                    placeholder="Ej: 09440"
+                    [value]="zipCode()"
+                    (input)="setZipCode(($any($event.target)).value)"
+                    inputmode="numeric"
+                  />
+                </label>
+
+                <label class="field">
+                  <span>Número interior / Depto. (opcional)</span>
+                  <input
+                    class="input"
+                    type="text"
+                    placeholder="Ej: 201"
+                    [value]="interior()"
+                    (input)="setInterior(($any($event.target)).value)"
+                  />
+                </label>
+
+                <div class="formSection span2">
+                  <h3>Datos de contacto</h3>
+                  <p>Te llamaremos si hay un problema con la entrega.</p>
+                </div>
+
+                <label class="field span2">
+                  <span>Nombre y apellido</span>
+                  <input
+                    class="input"
+                    type="text"
+                    [value]="buyerName()"
+                    (input)="setBuyerName(($any($event.target)).value)"
+                    autocomplete="name"
+                  />
+                </label>
+
+                <label class="field span2">
+                  <span>Teléfono</span>
+                  <input
+                    class="input"
+                    type="tel"
+                    [value]="phone()"
+                    (input)="setPhone(($any($event.target)).value)"
+                    autocomplete="tel"
+                  />
+                </label>
+
+                <label class="checkField span2">
+                  <input
+                    type="checkbox"
+                    [checked]="saveAddress()"
+                    (change)="setSaveAddress(($any($event.target)).checked)"
+                  />
+                  <span>💾 Guardar esta dirección para próximas compras</span>
+                </label>
+
+                <div class="formActions span2">
+                  @if (savedAddresses().length > 0) {
+                    <button class="btn ghost" type="button" (click)="cancelAddressForm()">
+                      Usar dirección guardada
+                    </button>
+                  }
+                  <button class="btn primary" type="button" (click)="continueFromAddress()">
+                    Continuar
+                  </button>
+                </div>
+              </div>
+            }
+          </section>
+        }
+
+        @if (activeStep() === 'review') {
+          <section class="compactCard">
+            <span class="moduleIcon" aria-hidden="true">💳</span>
+            <div>
+                <h3>PayPal</h3>
+                <p>Método seleccionado para pagar.</p>
+            </div>
+            <button class="linkButton" type="button" (click)="goToStep('payment')">Modificar</button>
+          </section>
+        }
+
+        @if (activeStep() === 'payment') {
+          <section class="paymentCard">
+            <div class="cardHeader">
+              <span class="moduleIcon" aria-hidden="true">💳</span>
+              <div>
+                <h2>Elige cómo pagar</h2>
+                <p>El pago se realiza de forma segura con PayPal.</p>
+              </div>
+            </div>
+
+            <div class="paymentOptions" aria-label="Metodo de pago">
+              <div class="optionCard selectedOption">
+                <span class="radioDot" aria-hidden="true"></span>
+                <span>
+                  <strong>PayPal</strong>
+                  <small>Inicia sesión o paga con tu cuenta de PayPal.</small>
+                </span>
+              </div>
+            </div>
+
+            <button class="btn primary stepButton" type="button" (click)="continueFromPayment()">
+              Continuar
+            </button>
+          </section>
+        }
+
+        @if (activeStep() === 'review') {
+          <section class="checkoutCard">
+            <div class="cardHeader">
+              <span class="moduleIcon" aria-hidden="true">✓</span>
+              <div>
+                <h2>Revisa y confirma</h2>
+                <p>Último paso antes de generar tu orden.</p>
+              </div>
+            </div>
+
+            <div class="reviewList">
+              <div>
+                <strong>Entrega</strong>
+                <span>{{ deliveryLabel() }}</span>
+              </div>
+              @if (deliveryMethod() === 'home') {
+                <div>
+                  <strong>Dirección</strong>
+                  <span>{{ effectiveBuyerName() }} · {{ effectiveAddressLine() }}</span>
+                </div>
+              }
+              <div>
+                <strong>Pago</strong>
+                <span>PayPal</span>
+              </div>
+              <div>
+                <strong>Facturación</strong>
+                <span>Público general · IVA incluido (16%)</span>
+              </div>
+            </div>
+
+            <div class="paypalBox">
+              <div #paypalButtonContainer></div>
+            </div>
+          </section>
+        }
+
+        @if (mensaje()) {
+          <p class="statusMessage">{{ mensaje() }}</p>
+        }
+      </div>
+
+      <aside class="summaryCard">
+        <div class="cardHeader">
+          <div>
+            <h2>Resumen</h2>
+            <p>{{ carrito().length }} producto(s)</p>
+          </div>
+          <span class="chip">MXN</span>
+        </div>
+
+        <ul class="productList">
+          @for (producto of carrito(); track producto.id) {
+            <li class="productItem">
+              <img
+                class="productThumb"
+                [src]="producto.imageUrl"
+                [alt]="producto.name"
+                loading="lazy"
+              />
+              <div class="productInfo">
+                <span class="productName">{{ producto.name }}</span>
+                <span class="productMeta">{{ producto.category }} · Cantidad: {{ producto.quantity || 1 }} · IVA incluido</span>
+              </div>
+              <span class="productPrice">{{ producto.price * (producto.quantity || 1) | currency:'MXN' }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="summaryRows">
+          <div>
+            <span>Subtotal sin IVA</span>
+            <strong>{{ subtotalBeforeTax() | currency:'MXN' }}</strong>
+          </div>
+          <div>
+            <span>IVA incluido (16%)</span>
+            <strong>{{ ivaIncluded() | currency:'MXN' }}</strong>
+          </div>
+          <div>
+            <span>Envío</span>
+            <strong>Gratis</strong>
+          </div>
+        </div>
+
+        <div class="totalRow">
+          <span>Total</span>
+          <strong>{{ total() | currency:'MXN' }}</strong>
+        </div>
+      </aside>
+    </div>
+  }
+</section>

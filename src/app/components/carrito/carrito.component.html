@@ -1,0 +1,92 @@
+<section class="cart" aria-label="Carrito de compra">
+  <header class="cartHeader">
+    <div class="cartTitle">
+      <h2>Carrito</h2>
+      <p class="sub">Artículos: {{ count() }}</p>
+    </div>
+  </header>
+
+  @if (carrito().length === 0) {
+    <div class="empty">
+      <div class="emptyIcon" aria-hidden="true">🛒</div>
+      <h3>Tu carrito está vacío</h3>
+      <p>Explora el catálogo y agrega productos para ver el total aquí.</p>
+      <a class="btn primary" routerLink="/">Ir al catálogo</a>
+    </div>
+  } @else {
+    <div class="panel">
+      <div class="panelHeader">
+        <span>Producto</span>
+        <span class="right">Precio</span>
+      </div>
+
+      <ul class="list" aria-label="Productos en el carrito">
+        @for (producto of carrito(); track $index; let i = $index) {
+          <li class="item">
+            <img class="thumb" [src]="producto.imageUrl" [alt]="producto.name" loading="lazy" />
+            <div class="left">
+              <span class="name">{{ producto.name }}</span>
+              <span class="meta">
+                {{ producto.category }} · IVA incluido · hasta {{ maxForLine(producto.id) }} uds.
+              </span>
+              <div class="quantityControl" aria-label="Cantidad">
+                <button type="button" (click)="decrementar(producto.id)" [attr.aria-label]="'Disminuir ' + producto.name">−</button>
+                <input
+                  type="number"
+                  min="1"
+                  [max]="maxForLine(producto.id)"
+                  step="1"
+                  [value]="producto.quantity || 1"
+                  (input)="actualizarCantidad(producto.id, ($any($event.target)).value)"
+                  [attr.aria-label]="'Cantidad de ' + producto.name"
+                />
+                <button
+                  type="button"
+                  (click)="incrementar(producto.id)"
+                  [disabled]="(producto.quantity || 1) >= maxForLine(producto.id)"
+                  [attr.aria-label]="'Aumentar ' + producto.name"
+                >+</button>
+              </div>
+            </div>
+
+            <div class="rightGroup">
+              <span class="price">{{ producto.price * (producto.quantity || 1) | currency:'MXN' }}</span>
+              <button
+                class="btn danger iconBtn"
+                type="button"
+                (click)="quitarEnIndice(i)"
+                [attr.aria-label]="'Quitar ' + producto.name"
+                title="Quitar"
+              >
+                ✕
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+
+      <div class="panelFooter">
+        <div class="totalRow">
+          <span>Total</span>
+          <strong>{{ total() | currency:'MXN' }}</strong>
+        </div>
+
+        <div class="actions">
+          <a
+            class="btn primary buyNow"
+            routerLink="/checkout"
+            [class.disabled]="!canCheckout()"
+            (click)="prepararCheckout()"
+          >
+            Comprar ahora
+          </a>
+          <button class="btn ghost emptyBtn" type="button" (click)="vaciar()">Vaciar carrito</button>
+        </div>
+
+        <p class="fineprint">
+          Hasta 100 artículos en total por compra; cada producto no puede superar el stock en almacén.
+        </p>
+      </div>
+    </div>
+  }
+</section>

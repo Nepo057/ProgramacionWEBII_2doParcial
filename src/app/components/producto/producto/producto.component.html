@@ -1,0 +1,36 @@
+<article class="card">
+  <div class="media">
+    <img
+      class="img"
+      [src]="product.imageUrl || fallbackImageUrl"
+      [alt]="product.name"
+      loading="lazy"
+      (error)="onImageError($event)"
+    />
+    <span class="badge" [class.out]="!product.inStock">
+      @if (product.inStock) { En stock } @else { Agotado }
+    </span>
+  </div>
+
+  <div class="body">
+    <div class="top">
+      <h3 class="title">{{ product.name }}</h3>
+      <span class="price">{{ product.price | currency:'MXN' }}</span>
+    </div>
+
+    <p class="meta">{{ product.category }}</p>
+    <p class="desc">{{ product.description }}</p>
+    @if (product.inStock) {
+      <p class="stockLine">{{ product.stock }} disponible(s) en almacén</p>
+    }
+
+    <div class="actions">
+      <button class="btn primary" [disabled]="!product.inStock" (click)="onBuyNow()">
+        Comprar ahora
+      </button>
+      <button class="btn ghost" [disabled]="!product.inStock" (click)="onAdd()">
+        Agregar al carrito
+      </button>
+    </div>
+  </div>
+</article>

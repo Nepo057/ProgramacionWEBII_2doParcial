@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+  <product>
+    <id>1</id>
+    <name>Pastillas de freno</name>
+    <price>799</price>
+    <imageUrl>https://i5.walmartimages.com/asr/008f582a-9d80-41bd-9cee-cc8c2ff0d1d9.279795b14c9af34737472c742b956c79.jpeg?odnHeight=612&amp;odnWidth=612&amp;odnBg=FFFFFF</imageUrl>
+    <category>Frenos</category>
+    <description>Pastillas de freno cerámicas alta resistencia.</description>
+    <inStock>true</inStock>
+  </product>
+  <product>
+    <id>2</id>
+    <name>Filtro de aceite</name>
+    <price>120</price>
+    <imageUrl>https://www.pgfilters.com/wp-content/uploads/2023/02/What-is-the-Oil-Filters-Primary-Job_-1000x675-1.jpg</imageUrl>
+    <category>Motor</category>
+    <description>Filtro de aceite premium</description>
+    <inStock>true</inStock>
+  </product>
+  <product>
+    <id>3</id>
+    <name>Amortiguador delantero</name>
+    <price>1500</price>
+    <imageUrl>https://refaccionariamario.info/145757/41684.jpg</imageUrl>
+    <category>Suspensión</category>
+    <description>Amortiguador hidráulico de alta calidad.</description>
+    <inStock>true</inStock>
+  </product>
+</products>

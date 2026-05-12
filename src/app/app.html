@@ -1,0 +1,77 @@
+@if (showMainShell()) {
+  <header class="appHeader">
+    <div class="container appHeaderInner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brandText">
+          <div class="brandTitle">AutoPartes</div>
+          <div class="brandSub">Refacciones para tu auto</div>
+        </div>
+      </div>
+
+      <label class="searchBox" for="catalogSearch">
+        <span aria-hidden="true">⌕</span>
+        <input
+          id="catalogSearch"
+          type="search"
+          placeholder="Buscar productos..."
+          [value]="query()"
+          (input)="onSearch(($any($event.target)).value)"
+          (keydown.enter)="submitSearch()"
+          (blur)="blurSearch()"
+          autocomplete="off"
+        />
+        @if (recentSearches().length > 0) {
+          <div class="searchHistory" aria-label="Búsquedas recientes">
+            <span>Búsquedas recientes</span>
+            @for (search of recentSearches(); track search) {
+              <button type="button" (mousedown)="useRecentSearch(search)">{{ search }}</button>
+            }
+          </div>
+        }
+      </label>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="navLink" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          Catálogo
+        </a>
+        @if (isAuthenticated()) {
+          <a class="navLink" routerLink="/compras" routerLinkActive="active">
+            Mis compras
+          </a>
+          <a class="cartLink" routerLink="/carrito" routerLinkActive="active" aria-label="Ver carrito">
+            <span class="cartIcon" aria-hidden="true">🛒</span>
+            <span>Carrito</span>
+            @if (cartCount() > 0) {
+              <strong class="cartBadge">{{ cartCount() }}</strong>
+            }
+          </a>
+
+          <div class="userMenu">
+            <button type="button" class="userBtn" (click)="toggleUserMenu()" [attr.aria-expanded]="userMenuOpen()">
+              <span class="userAvatar">{{ userInitial() }}</span>
+              <span class="userName">{{ displayName() }}</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            @if (userMenuOpen()) {
+              <div class="userDropdown" role="menu">
+                <button type="button" role="menuitem" (click)="logout()">Cerrar sesión</button>
+              </div>
+            }
+          </div>
+        } @else {
+          <a class="navLink" routerLink="/login" routerLinkActive="active">Iniciar sesión</a>
+          <a class="navLink primary" routerLink="/register" routerLinkActive="active">Crear cuenta</a>
+        }
+
+        @if (cartMessage()) {
+          <div class="cartToast" role="status">{{ cartMessage() }}</div>
+        }
+      </nav>
+    </div>
+  </header>
+}
+
+<main [class.container]="showMainShell()" [class.main]="showMainShell()" [class.authMain]="!showMainShell()">
+  <router-outlet></router-outlet>
+</main>

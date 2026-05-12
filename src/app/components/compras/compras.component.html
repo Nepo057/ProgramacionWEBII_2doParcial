@@ -1,0 +1,73 @@
+<section class="orders">
+  <header class="ordersHeader">
+    <div>
+      <span class="eyebrow">Historial</span>
+      <h1>Mis compras</h1>
+      <p>Consulta tus pedidos y descarga el recibo cuando lo necesites.</p>
+    </div>
+    <a class="btn ghost" routerLink="/">Seguir comprando</a>
+  </header>
+
+  @if (compras().length === 0) {
+    <div class="emptyOrders">
+      <h2>Aún no tienes compras</h2>
+      <p>Cuando confirmes un pago, tu pedido aparecerá aquí.</p>
+      <a class="btn primary" routerLink="/">Ver catálogo</a>
+    </div>
+  } @else {
+    <div class="orderList">
+      @for (order of compras(); track order.id) {
+        <article class="orderCard">
+          <div class="orderTop">
+            <div>
+              <h2>Pedido {{ order.id }}</h2>
+              <p>{{ order.createdAt | date:'medium' }}</p>
+            </div>
+            <strong>{{ order.total | currency:'MXN' }}</strong>
+          </div>
+
+          <ul class="items">
+            @for (item of order.items; track item.id) {
+              <li>
+                <img [src]="item.imageUrl" [alt]="item.name" loading="lazy" />
+                <span>{{ item.name }}</span>
+                <small>Cantidad: {{ item.quantity || 1 }}</small>
+              </li>
+            }
+          </ul>
+
+          <div class="orderTotals">
+            <span>Subtotal sin IVA: {{ subtotal(order) | currency:'MXN' }}</span>
+            <span>IVA incluido (16%): {{ iva(order) | currency:'MXN' }}</span>
+          </div>
+
+          <details
+            class="orderDetails"
+            [attr.open]="isExpanded(order.id) ? '' : null"
+            (toggle)="toggleDescriptions(order.id)"
+          >
+            <summary>
+              <span>Ver descripción de los productos</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <ul class="itemDescriptions">
+              @for (item of order.items; track item.id) {
+                <li>
+                  <div class="descName">
+                    <strong>{{ item.name }}</strong>
+                    <span class="descMeta">{{ item.category }} · Cant. {{ item.quantity || 1 }}</span>
+                  </div>
+                  <p class="descText">{{ item.description || 'Sin descripción disponible.' }}</p>
+                </li>
+              }
+            </ul>
+          </details>
+
+          <button class="btn primary" type="button" (click)="descargar(order)">
+            📄 Descargar recibo
+          </button>
+        </article>
+      }
+    </div>
+  }
+</section>
